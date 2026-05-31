@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Umi — Your Personal AI Operating System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&display=swap"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0f;
+  --surface:#111118;
+  --border:#1e1e2e;
+  --accent:#7f77dd;
+  --accent2:#1d9e75;
+  --text:#e8e8f0;
+  --muted:#6b6b80;
+  --mono:'JetBrains Mono',monospace;
+  --sans:'Inter',sans-serif;
+}
+html,body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh}
+a{color:inherit;text-decoration:none}
+
+/* nav */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:20px 40px;border-bottom:0.5px solid var(--border);position:sticky;top:0;background:var(--bg);z-index:10}
+.nav-logo{font-family:var(--mono);font-size:18px;font-weight:500;color:var(--accent);letter-spacing:0.05em}
+.nav-tag{font-family:var(--mono);font-size:11px;color:var(--muted);background:#1a1a28;border:0.5px solid var(--border);padding:4px 10px;border-radius:4px}
+
+/* hero */
+.hero{padding:80px 40px 60px;max-width:800px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;color:var(--accent2);background:#0a1f18;border:0.5px solid #1d9e7540;padding:5px 12px;border-radius:4px;margin-bottom:32px}
+.badge-dot{width:6px;height:6px;background:var(--accent2);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.hero h1{font-size:52px;font-weight:500;line-height:1.15;letter-spacing:-0.02em;color:#fff;margin-bottom:20px}
+.hero h1 span{color:var(--accent)}
+.hero-sub{font-size:17px;color:var(--muted);line-height:1.7;max-width:560px;margin-bottom:40px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{font-family:var(--mono);font-size:13px;padding:10px 22px;background:var(--accent);color:#fff;border:none;border-radius:6px;cursor:pointer;letter-spacing:0.02em;transition:background 0.2s}
+.btn-ghost{font-family:var(--mono);font-size:13px;padding:10px 22px;background:transparent;color:var(--muted);border:0.5px solid var(--border);border-radius:6px;cursor:pointer;letter-spacing:0.02em;transition:all 0.2s}
+.btn-primary:hover{background:#534ab7}
+.btn-ghost:hover{color:var(--text);border-color:#3a3a50}
+
+/* terminal */
+.terminal{max-width:800px;margin:0 auto 60px;padding:0 40px}
+.term-window{background:#0d0d14;border:0.5px solid var(--border);border-radius:10px;overflow:hidden}
+.term-bar{display:flex;align-items:center;gap:7px;padding:10px 16px;background:#111119;border-bottom:0.5px solid var(--border)}
+.dot{width:10px;height:10px;border-radius:50%}
+.d1{background:#ff5f57}.d2{background:#febc2e}.d3{background:#28c840}
+.term-title{font-family:var(--mono);font-size:11px;color:var(--muted);margin:0 auto}
+.term-body{padding:20px 24px;font-family:var(--mono);font-size:13px;line-height:2}
+.t-muted{color:var(--muted)}
+.t-green{color:#28c840}
+.t-purple{color:var(--accent)}
+.t-teal{color:var(--accent2)}
+.t-white{color:#e8e8f0}
+.t-dim{color:#3a3a50}
+
+/* section */
+.section{max-width:800px;margin:0 auto;padding:0 40px 60px}
+.section-label{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:28px}
+
+/* principles */
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--border);border:0.5px solid var(--border);border-radius:10px;overflow:hidden}
+.principle{background:var(--surface);padding:24px;display:flex;flex-direction:column;gap:10px}
+.p-icon{font-size:22px;color:var(--accent)}
+.p-title{font-size:14px;font-weight:500;color:#fff}
+.p-desc{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* v3 banner */
+.v3-banner{max-width:800px;margin:0 auto 60px;padding:0 40px}
+.v3-inner{background:#0f0f1c;border:0.5px solid #2a2a45;border-radius:10px;padding:32px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.v3-left h2{font-size:22px;font-weight:500;color:#fff;margin-bottom:8px}
+.v3-left p{font-size:14px;color:var(--muted);line-height:1.6;max-width:420px}
+.v3-badge{font-family:var(--mono);font-size:12px;color:var(--accent);background:#1a1a2e;border:0.5px solid #3a3a60;padding:8px 16px;border-radius:6px;white-space:nowrap}
+
+/* stack */
+.stack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.stack-item{background:var(--surface);border:0.5px solid var(--border);border-radius:8px;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.stack-icon{font-size:18px;color:var(--accent2)}
+.stack-name{font-family:var(--mono);font-size:12px;color:var(--text)}
+
+/* constraints */
+.constraints{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.constraint-group{background:var(--surface);border:0.5px solid var(--border);border-radius:8px;padding:20px}
+.cg-title{font-family:var(--mono);font-size:11px;letter-spacing:0.08em;margin-bottom:14px}
+.cg-safe .cg-title{color:#ff5f57}
+.cg-ok .cg-title{color:var(--accent2)}
+.cg-item{font-size:13px;color:var(--muted);line-height:2;display:flex;align-items:center;gap:8px}
+.ci-red{color:#ff5f57}
+.ci-green{color:var(--accent2)}
+
+/* footer */
+.footer{max-width:800px;margin:0 auto;padding:0 40px 40px;border-top:0.5px solid var(--border);padding-top:32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-left{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.footer-right{font-family:var(--mono);font-size:11px;color:#3a3a50}
+
+@media(max-width:600px){
+  .hero h1{font-size:34px}
+  .nav{padding:16px 20px}
+  .hero,.terminal,.section,.v3-banner{padding-left:20px;padding-right:20px}
+  .constraints{grid-template-columns:1fr}
+  .v3-inner{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">UMI</div>
+  <div class="nav-tag">v3 bootstrap · active</div>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">
+    <span class="badge-dot"></span>
+    Runtime V3 Bootstrap — live
+  </div>
+  <h1>Your personal<br><span>AI operating</span><br>system</h1>
+  <p class="hero-sub">Umi is a human-supervised runtime that connects LLM reasoning, structured memory, and controlled execution — built around one principle: the system serves you, not the other way around.</p>
+  <div class="hero-actions">
+    <button class="btn-primary">explore</button>
+    <button class="btn-ghost">v3 architecture</button>
+  </div>
+</div>
+
+<div class="terminal">
+  <div class="term-window">
+    <div class="term-bar">
+      <div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div>
+      <span class="term-title">umi-executor · restricted_exec</span>
+    </div>
+    <div class="term-body">
+      <div><span class="t-muted">$</span> <span class="t-purple">ClaudeUmi</span> <span class="t-dim">→</span> <span class="t-teal">Hanyu</span> <span class="t-muted"> — requesting approval</span></div>
+      <div><span class="t-dim">&nbsp;&nbsp;command:</span> <span class="t-white">git status</span></div>
+      <div><span class="t-dim">&nbsp;&nbsp;purpose:</span> <span class="t-white">verify Batch 1 changes</span></div>
+      <div><span class="t-dim">&nbsp;&nbsp;risk:&nbsp;&nbsp;&nbsp;&nbsp;</span> <span class="t-green">low</span></div>
+      <div>&nbsp;</div>
+      <div><span class="t-teal">Hanyu</span> <span class="t-dim">→</span> <span class="t-green">approved</span></div>
+      <div>&nbsp;</div>
+      <div><span class="t-muted">$</span> <span class="t-white">git status</span></div>
+      <div><span class="t-green">&nbsp;&nbsp;modified: System/Current_Runtime_State.md</span></div>
+      <div><span class="t-green">&nbsp;&nbsp;modified: Memory/Working Memory/Current Focus.md</span></div>
+      <div><span class="t-green">&nbsp;&nbsp;modified: Memory/Working Memory/Current Tasks.md</span></div>
+      <div>&nbsp;</div>
+      <div><span class="t-purple">ClaudeUmi</span> <span class="t-dim">→</span> <span class="t-muted">Batch 1 verified. Awaiting Batch 2 approval.</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-label">core principles</div>
+  <div class="principles">
+    <div class="principle">
+      <i class="ti ti-user-check p-icon" aria-hidden="true"></i>
+      <div class="p-title">Human sovereignty</div>
+      <div class="p-desc">Every write, every execution, every memory update requires explicit human approval. Always.</div>
+    </div>
+    <div class="principle">
+      <i class="ti ti-brain p-icon" aria-hidden="true"></i>
+      <div class="p-title">LLM judges, code guards</div>
+      <div class="p-desc">Language models handle reasoning and semantics. Code handles structure, safety, and execution boundaries.</div>
+    </div>
+    <div class="principle">
+      <i class="ti ti-git-branch p-icon" aria-hidden="true"></i>
+      <div class="p-title">Minimal footprint</div>
+      <div class="p-desc">Build only what solves real friction. No tools for their own sake. Run first, then optimize.</div>
+    </div>
+    <div class="principle">
+      <i class="ti ti-refresh p-icon" aria-hidden="true"></i>
+      <div class="p-title">Reality feedback first</div>
+      <div class="p-desc">Validated by whether it actually serves daily life — not by how elegant its architecture looks.</div>
+    </div>
+  </div>
+</div>
+
+<div class="v3-banner">
+  <div class="v3-inner">
+    <div class="v3-left">
+      <h2>V3 Bootstrap is live</h2>
+      <p>Multi-model collaboration enabled. MCP tool expansion unlocked. The goal: a working ClaudeUmi → Codex execution loop with real feedback flowing back to Hanyu.</p>
+    </div>
+    <div class="v3-badge">Umi Runtime V3 Bootstrap</div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-label">current stack</div>
+  <div class="stack-grid">
+    <div class="stack-item"><i class="ti ti-message-2 stack-icon" aria-hidden="true"></i><span class="stack-name">ClaudeUmi</span></div>
+    <div class="stack-item"><i class="ti ti-terminal stack-icon" aria-hidden="true"></i><span class="stack-name">CodexUmi</span></div>
+    <div class="stack-item"><i class="ti ti-plug stack-icon" aria-hidden="true"></i><span class="stack-name">MCP Layer</span></div>
+    <div class="stack-item"><i class="ti ti-database stack-icon" aria-hidden="true"></i><span class="stack-name">Umi Vault</span></div>
+    <div class="stack-item"><i class="ti ti-notebook stack-icon" aria-hidden="true"></i><span class="stack-name">Obsidian</span></div>
+    <div class="stack-item"><i class="ti ti-git-commit stack-icon" aria-hidden="true"></i><span class="stack-name">Git</span></div>
+    <div class="stack-item"><i class="ti ti-brand-python stack-icon" aria-hidden="true"></i><span class="stack-name">Python</span></div>
+    <div class="stack-item"><i class="ti ti-eye stack-icon" aria-hidden="true"></i><span class="stack-name">Runtime Audit</span></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-label">safety boundaries</div>
+  <div class="constraints">
+    <div class="constraint-group cg-safe">
+      <div class="cg-title">NEVER</div>
+      <div class="cg-item"><span class="ci-red">×</span> auto-execute commands</div>
+      <div class="cg-item"><span class="ci-red">×</span> auto-write long-term memory</div>
+      <div class="cg-item"><span class="ci-red">×</span> auto-trade or financial ops</div>
+      <div class="cg-item"><span class="ci-red">×</span> rm / sudo / git push / reset</div>
+      <div class="cg-item"><span class="ci-red">×</span> network requests from executor</div>
+    </div>
+    <div class="constraint-group cg-ok">
+      <div class="cg-title">V3 ENABLED</div>
+      <div class="cg-item"><span class="ci-green">✓</span> MCP tool integration</div>
+      <div class="cg-item"><span class="ci-green">✓</span> multi-model collaboration</div>
+      <div class="cg-item"><span class="ci-green">✓</span> API research &amp; validation</div>
+      <div class="cg-item"><span class="ci-green">✓</span> tool &amp; workflow expansion</div>
+      <div class="cg-item"><span class="ci-green">✓</span> restricted executor (whitelist)</div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="footer-left">UMI · built by Hanyu</div>
+  <div class="footer-right">Runtime V3 Bootstrap · 2026</div>
+</div>
+
+</body>
+</html>
